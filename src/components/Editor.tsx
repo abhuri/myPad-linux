@@ -1,6 +1,6 @@
 import { markdown } from "@codemirror/lang-markdown";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
-import { Compartment, EditorSelection, EditorState, type Extension } from "@codemirror/state";
+import { Compartment, EditorSelection, EditorState, Prec, type Extension } from "@codemirror/state";
 import { EditorView, keymap, lineNumbers } from "@codemirror/view";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from "react";
 import type { EditorListStyle, EditorSettings } from "../lib/types";
@@ -50,8 +50,8 @@ export const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(
     () => [
       lineNumbersCompartment.of(settings.showLineNumbers ? lineNumbers() : []),
       history(),
-      markdown(),
-      keymap.of([
+      markdown({ addKeymap: false }),
+      Prec.highest(keymap.of([
         {
           key: "Mod-b",
           run: (view) => applyTransform(view, (content, selection) => toggleMarkdown(content, selection, "**")),
@@ -74,7 +74,7 @@ export const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(
         },
         ...historyKeymap,
         ...defaultKeymap,
-      ]),
+      ])),
       EditorView.updateListener.of((update) => {
         if (update.docChanged) {
           onChangeRef.current(update.state.doc.toString());

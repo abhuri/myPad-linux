@@ -19,3 +19,8 @@ All notable changes to myPad Linux will be documented in this file.
 
 - Fixed Enter on the first empty demoted numbered item, so `1.1.` advances to `1.2.` instead of promoting directly to `2.`.
 - Kept later empty nested numbered items promoting back to the next top-level number before exiting the list.
+
+## 0.1.3 - 2026-06-19
+
+- Disabled CodeMirror's built-in Markdown Enter keymap so myPad's numbered-list continuation handles Enter first.
+- Raised myPad editor shortcuts above Markdown/default keymaps to prevent nested numbered lists from becoming plain indented lines.
