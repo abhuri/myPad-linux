@@ -1,6 +1,6 @@
 [package]
 name = "mypad-linux"
-version = "0.1.3"
+version = "0.1.4"
 description = "Linux desktop app for myPad"
 authors = ["myPad contributors"]
 edition = "2021"

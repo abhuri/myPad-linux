@@ -24,3 +24,8 @@ All notable changes to myPad Linux will be documented in this file.
 
 - Disabled CodeMirror's built-in Markdown Enter keymap so myPad's numbered-list continuation handles Enter first.
 - Raised myPad editor shortcuts above Markdown/default keymaps to prevent nested numbered lists from becoming plain indented lines.
+
+## 0.1.4 - 2026-06-19
+
+- Changed empty numbered subitem promotion to move up one level at a time instead of jumping directly to the top-level list.
+- First empty child items such as `1.1.1.` now continue to `1.1.2.` before promoting to `1.2.` on the next empty Enter.

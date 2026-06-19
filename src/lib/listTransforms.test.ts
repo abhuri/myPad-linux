@@ -106,10 +106,16 @@ describe("editor transforms", () => {
     const nestedDemoted = adjustListIndent(subitemContinued.text, subitemContinued.selection, true);
     expect(nestedDemoted.text).toBe("1. alpha\n    1.1. beta\n        1.1.1. ");
 
-    const nestedPromoted = continueListAfterNewline(nestedDemoted.text, nestedDemoted.text.length);
-    expect(nestedPromoted.text).toBe("1. alpha\n    1.1. beta\n2. ");
+    const firstNestedSibling = continueListAfterNewline(nestedDemoted.text, nestedDemoted.text.length);
+    expect(firstNestedSibling.text).toBe("1. alpha\n    1.1. beta\n        1.1.2. ");
 
-    const exited = continueListAfterNewline(nestedPromoted.text, nestedPromoted.text.length);
+    const nestedPromoted = continueListAfterNewline(firstNestedSibling.text, firstNestedSibling.text.length);
+    expect(nestedPromoted.text).toBe("1. alpha\n    1.1. beta\n    1.2. ");
+
+    const topPromoted = continueListAfterNewline(nestedPromoted.text, nestedPromoted.text.length);
+    expect(topPromoted.text).toBe("1. alpha\n    1.1. beta\n2. ");
+
+    const exited = continueListAfterNewline(topPromoted.text, topPromoted.text.length);
     expect(exited.text).toBe("1. alpha\n    1.1. beta\n");
   });
 
