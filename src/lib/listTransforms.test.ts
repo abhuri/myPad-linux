@@ -82,6 +82,28 @@ describe("editor transforms", () => {
     expect(exited.text).toBe("1. alpha\n    1.1. beta\n");
   });
 
+  it("keeps numbered subitems at their current depth after tab demotion", () => {
+    const topText = "1. alpha";
+    const topContinued = continueListAfterNewline(topText, topText.length);
+    expect(topContinued.text).toBe("1. alpha\n2. ");
+
+    const demoted = adjustListIndent(topContinued.text, topContinued.selection, true);
+    expect(demoted.text).toBe("1. alpha\n    1.1. ");
+
+    const withSubitemText = `${demoted.text}beta`;
+    const subitemContinued = continueListAfterNewline(withSubitemText, withSubitemText.length);
+    expect(subitemContinued.text).toBe("1. alpha\n    1.1. beta\n    1.2. ");
+
+    const nestedDemoted = adjustListIndent(subitemContinued.text, subitemContinued.selection, true);
+    expect(nestedDemoted.text).toBe("1. alpha\n    1.1. beta\n        1.1.1. ");
+
+    const nestedPromoted = continueListAfterNewline(nestedDemoted.text, nestedDemoted.text.length);
+    expect(nestedPromoted.text).toBe("1. alpha\n    1.1. beta\n2. ");
+
+    const exited = continueListAfterNewline(nestedPromoted.text, nestedPromoted.text.length);
+    expect(exited.text).toBe("1. alpha\n    1.1. beta\n");
+  });
+
   it("exits an empty top-level list item", () => {
     const edit = continueListAfterNewline("- ", 2);
     expect(edit.text).toBe("");

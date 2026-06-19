@@ -223,7 +223,7 @@ function promotedPrefixAfterEmptyLine(listLine: ListLine): string | null {
       return null;
     }
 
-    return numberedPrefix(incrementedNumberPath(listLine.numberPath.slice(0, -1)));
+    return numberedPrefix([listLine.numberPath[0] + 1]);
   }
 
   const depth = listDepth(listLine.indent);
