@@ -223,6 +223,10 @@ function promotedPrefixAfterEmptyLine(listLine: ListLine): string | null {
       return null;
     }
 
+    if (listLine.numberPath.length === 2 && listLine.numberPath[1] === 1) {
+      return numberedPrefix(incrementedNumberPath(listLine.numberPath));
+    }
+
     return numberedPrefix([listLine.numberPath[0] + 1]);
   }
 

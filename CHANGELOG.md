@@ -14,3 +14,8 @@ All notable changes to myPad Linux will be documented in this file.
 - Fixed numbered-list continuation after demoting with Tab.
 - Empty deeply nested numbered items now promote back to the next top-level number before exiting the list.
 - Added regression coverage for numbered list demote, continue, nested demote, promote, and exit behavior.
+
+## 0.1.2 - 2026-06-19
+
+- Fixed Enter on the first empty demoted numbered item, so `1.1.` advances to `1.2.` instead of promoting directly to `2.`.
+- Kept later empty nested numbered items promoting back to the next top-level number before exiting the list.
